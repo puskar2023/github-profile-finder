@@ -18,8 +18,8 @@ function getRepos(username) {
   });
 }
 
-// loader
-let loader = `<div class="bg-gray-800 p-6 rounded-2xl shadow-lg flex items-center space-x-6 mb-22">
+
+let animation = `<div class="bg-gray-800 p-6 rounded-2xl shadow-lg flex items-center space-x-6 mb-22">
       <div class="w-24 h-24 rounded-full bg-gray-700 animate-pulse"></div>
       <div class="flex-1 space-y-3">
         <div class="h-6 bg-gray-700 rounded w-1/3 animate-pulse"></div>
@@ -111,7 +111,7 @@ function decorateProfileDetails(details, repos) {
 
 search.addEventListener("click", (e) => {
   e.preventDefault();
-  card.innerHTML = loader;
+  card.innerHTML = animation;
   setTimeout(() => {
     let username = usernameinp.value.trim();
     if (username.length > 0) {
