@@ -55,7 +55,7 @@ let animation = `<div class="bg-gray-800 p-6 rounded-2xl shadow-lg flex items-ce
     </div>`;
 
 function decorateProfileDetails(details, repos) {
-  let data = `<div class="prof bg-gray-800 p-6 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
+  let data = `<div class="prof min-w-[fit-content] bg-gray-800 p-6 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
       <img src="${
         details.avatar_url
       }" alt="Profile" class="w-28 h-28 rounded-full border-4 border-gray-700">
@@ -89,7 +89,7 @@ function decorateProfileDetails(details, repos) {
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       
       
-      <div class="repo1 bg-gray-800 p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
+      <div class="repo1 min-w-[fit-content] bg-gray-800 p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
         <h4 class="font-bold text-lg text-blue-400">${
           repos[0].name ? repos[0].name : "N/A"
         }</h4>
@@ -104,7 +104,7 @@ function decorateProfileDetails(details, repos) {
         </div>
       </div>
 
-      <div class="repo2 bg-gray-800 p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
+      <div class="repo2 min-w-[fit-content] bg-gray-800 p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
         <h4 class="font-bold text-lg text-blue-400">${repos[1].name}</h4>
         <p class="text-gray-400 text-sm mt-2">${
           repos[1].description ? repos[1].description : "N/A"
@@ -117,7 +117,7 @@ function decorateProfileDetails(details, repos) {
         </div>
       </div>
 
-      <div class="repo3 bg-gray-800 p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
+      <div class="repo3 min-w-[fit-content] bg-gray-800 p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
         <h4 class="font-bold text-lg text-blue-400">${repos[2].name}</h4>
         <p class="text-gray-400 text-sm mt-2">${
           repos[2].description ? repos[2].description : "N/A"
