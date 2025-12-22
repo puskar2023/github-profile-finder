@@ -1,169 +1,153 @@
-let usernameinp = document.querySelector(".usernameinp");
-let search = document.querySelector(".search");
-let card = document.querySelector(".card");
+const usernameinp = document.querySelector(".usernameinp");
+const search = document.querySelector(".search");
+const card = document.querySelector(".card");
+
+
 
 function getProfileData(username) {
   return fetch(`https://api.github.com/users/${username}`).then((res) => {
-    if (!res.ok) throw new Error("user not found");
-    else return res.json();
+    if (!res.ok) throw new Error("User not found");
+    return res.json();
   });
 }
 
 function getRepos(username) {
   return fetch(
-    `https://api.github.com/users/${username}/repos?sort=updated`
+    `https://api.github.com/users/${username}/repos?sort=updated&per_page=3`
   ).then((res) => {
-    if (!res.ok) throw new Error("Failed to fetch repos...");
-    else return res.json();
+    if (!res.ok) throw new Error("Failed to fetch repositories");
+    return res.json();
   });
 }
 
-let animation = `<div class="bg-gray-800 p-6 rounded-2xl shadow-lg flex items-center space-x-6 mb-22">
-      <div class="w-24 h-24 rounded-full bg-gray-700 animate-pulse"></div>
-      <div class="flex-1 space-y-3">
-        <div class="h-6 bg-gray-700 rounded w-1/3 animate-pulse"></div>
-        <div class="h-4 bg-gray-700 rounded w-1/2 animate-pulse"></div>
-        <div class="flex space-x-4 pt-2">
-          <div class="h-4 bg-gray-700 rounded w-16 animate-pulse"></div>
-          <div class="h-4 bg-gray-700 rounded w-16 animate-pulse"></div>
-          <div class="h-4 bg-gray-700 rounded w-16 animate-pulse"></div>
-        </div>
-      </div>
+
+
+const animation = `
+<div class="w-full max-w-4xl mx-auto bg-gray-800 p-6 rounded-2xl shadow-lg animate-pulse">
+  <div class="flex flex-col sm:flex-row gap-6 items-center">
+    <div class="w-24 h-24 bg-gray-700 rounded-full"></div>
+    <div class="flex-1 space-y-3 w-full">
+      <div class="h-6 bg-gray-700 rounded w-1/3"></div>
+      <div class="h-4 bg-gray-700 rounded w-1/2"></div>
+      <div class="h-4 bg-gray-700 rounded w-full"></div>
     </div>
+  </div>
+</div>
 
-    
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      
-      <div class="bg-gray-800 p-5 rounded-2xl shadow-lg space-y-3">
-        <div class="h-5 bg-gray-700 rounded w-2/3 animate-pulse"></div>
-        <div class="h-4 bg-gray-700 rounded w-full animate-pulse"></div>
-        <div class="h-4 bg-gray-700 rounded w-3/4 animate-pulse"></div>
-      </div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+  <div class="h-40 bg-gray-800 rounded-2xl animate-pulse"></div>
+  <div class="h-40 bg-gray-800 rounded-2xl animate-pulse"></div>
+  <div class="h-40 bg-gray-800 rounded-2xl animate-pulse"></div>
+</div>
+`;
 
-      <div class="bg-gray-800 p-5 rounded-2xl shadow-lg space-y-3">
-        <div class="h-5 bg-gray-700 rounded w-1/2 animate-pulse"></div>
-        <div class="h-4 bg-gray-700 rounded w-full animate-pulse"></div>
-        <div class="h-4 bg-gray-700 rounded w-2/3 animate-pulse"></div>
-      </div>
 
-      <div class="bg-gray-800 p-5 rounded-2xl shadow-lg space-y-3">
-        <div class="h-5 bg-gray-700 rounded w-3/4 animate-pulse"></div>
-        <div class="h-4 bg-gray-700 rounded w-full animate-pulse"></div>
-        <div class="h-4 bg-gray-700 rounded w-1/2 animate-pulse"></div>
-      </div>
-
-    </div>`;
 
 function decorateProfileDetails(details, repos) {
-  let data = `<div class="prof min-w-[fit-content] bg-gray-800 p-6 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
-      <img src="${
-        details.avatar_url
-      }" alt="Profile" class="w-28 h-28 rounded-full border-4 border-gray-700">
-      <div class="flex-1 text-center sm:text-left">
-        <h2 class="text-2xl font-bold text-white">${
-          details.name ? details.name : "N/A"
-        }</h2>
-        <p class="text-gray-400">${details.login ? details.login : "N/A"}</p>
-        <p class="text-gray-300 mt-2">${details.bio ? details.bio : "N/A"}</p>
-        <p class="text-gray-300 mt-2">${
-          details.location ? details.location : "N/A"
-        }</p>
-        <div class="flex justify-center sm:justify-start space-x-6 mt-4 text-gray-400">
-          <span><strong class="text-white">${
-            details.followers ? details.followers : "N/A"
-          }</strong> Followers</span>
-          <span><strong class="text-white">${
-            details.following ? details.following : "N/A"
-          }</strong> Following</span>
-          <span><strong class="text-white">${
-            details.public_repos ? details.public_repos : "N/A"
-          }</strong> Repos</span>
+  const repoCards = repos
+    .map(
+      (repo) => `
+      <div 
+        class="repo-card w-full bg-gray-800 cursor-pointer p-5 rounded-2xl shadow-lg hover:shadow-xl transition"
+        data-repo="${repo.name}"
+      >
+        <h4 class="font-bold text-lg text-blue-400 truncate">${repo.name}</h4>
+        <p class="text-gray-400 text-sm mt-2 line-clamp-2">
+          ${repo.description || "No description"}
+        </p>
+        <div class="flex justify-between mt-4 text-sm text-gray-500">
+          <span>⭐ ${repo.stargazers_count}</span>
+          <span>🍴 ${repo.forks_count}</span>
         </div>
+      </div>
+    `
+    )
+    .join("");
+
+  card.innerHTML = `
+  <div 
+    class="prof w-full max-w-4xl mx-auto bg-gray-800 p-6 cursor-pointer rounded-2xl shadow-lg 
+           flex flex-col sm:flex-row gap-6 items-center sm:items-start"
+  >
+    <img 
+      src="${details.avatar_url}" 
+      class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-gray-700"
+    />
+
+    <div class="flex-1 text-center sm:text-left">
+      <h2 class="text-2xl font-bold text-white">${details.name || "N/A"}</h2>
+      <p class="text-gray-400">@${details.login}</p>
+      <p class="text-gray-300 mt-2">${details.bio || "No bio available"}</p>
+      <p class="text-gray-400 mt-1">${details.location || ""}</p>
+
+      <div class="flex flex-wrap justify-center sm:justify-start gap-4 mt-4 text-gray-400">
+        <span><strong class="text-white">${details.followers}</strong> Followers</span>
+        <span><strong class="text-white">${details.following}</strong> Following</span>
+        <span><strong class="text-white">${details.public_repos}</strong> Repos</span>
       </div>
     </div>
   </div>
 
- 
-  <div class="w-full max-w-5xl mt-10">
-    <h3 class="text-2xl font-semibold text-white mb-6">Repositories</h3>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      
-      
-      <div class="repo1 min-w-[fit-content] bg-gray-800 p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
-        <h4 class="font-bold text-lg text-blue-400">${
-          repos[0].name ? repos[0].name : "N/A"
-        }</h4>
-        <p class="text-gray-400 text-sm mt-2">${
-          repos[0].description ? repos[0].description : "N/A"
-        }</p>
-        <div class="flex justify-between items-center mt-4 text-sm text-gray-500">
-          <span>⭐ ${
-            repos[0].stargazers_count ? repos[0].stargazers_count : "N/A"
-          }</span>
-          <span>🍴 ${repos[0].forks_count ? repos[0].forks_count : "N/A"}</span>
-        </div>
-      </div>
 
-      <div class="repo2 min-w-[fit-content] bg-gray-800 p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
-        <h4 class="font-bold text-lg text-blue-400">${repos[1].name}</h4>
-        <p class="text-gray-400 text-sm mt-2">${
-          repos[1].description ? repos[1].description : "N/A"
-        }</p>
-        <div class="flex justify-between items-center mt-4 text-sm text-gray-500">
-          <span>⭐ ${
-            repos[1].stargazers_count ? repos[1].stargazers_count : "N/A"
-          }</span>
-          <span>🍴 ${repos[1].forks_count ? repos[1].forks_count : "N/A"}</span>
-        </div>
-      </div>
+  <div class="w-full max-w-5xl mx-auto mt-10">
+    <h3 class="text-2xl font-semibold text-white mb-6 text-center sm:text-left">
+      Latest Repositories
+    </h3>
 
-      <div class="repo3 min-w-[fit-content] bg-gray-800 p-5 rounded-2xl shadow-lg hover:shadow-xl transition">
-        <h4 class="font-bold text-lg text-blue-400">${repos[2].name}</h4>
-        <p class="text-gray-400 text-sm mt-2">${
-          repos[2].description ? repos[2].description : "N/A"
-        }</p>
-        <div class="flex justify-between items-center mt-4 text-sm text-gray-500">
-          <span>⭐ ${
-            repos[2].stargazers_count ? repos[2].stargazers_count : "N/A"
-          }</span>
-          <span>🍴 ${repos[2].forks_count ? repos[2].forks_count : "N/A"}</span>
-        </div>
-      </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      ${repoCards}
+    </div>
+  </div>
+  `;
 
-    </div>`;
-  card.innerHTML = data;
 
-  document.querySelector('.prof').addEventListener('click',()=>{
-  location.href = `https://github.com/${details.login}` })
+  document.querySelector(".prof").addEventListener("click", () => {
+    window.open(`https://github.com/${details.login}`, "_blank");
+  });
 
-  document.querySelector('.repo1').addEventListener('click',()=>{
-  location.href = `https://github.com/${details.login}/${repos[0].name}` })
-
-  document.querySelector('.repo2').addEventListener('click',()=>{
-  location.href = `https://github.com/${details.login}/${repos[1].name}` })
-
-  document.querySelector('.repo3').addEventListener('click',()=>{
-  location.href = `https://github.com/${details.login}/${repos[2].name}` })
-
+  document.querySelectorAll(".repo-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const repoName = card.dataset.repo;
+      window.open(
+        `https://github.com/${details.login}/${repoName}`,
+        "_blank"
+      );
+    });
+  });
 }
+
+
 
 search.addEventListener("click", (e) => {
   e.preventDefault();
+
+  const username = usernameinp.value.trim();
+  if (!username) return;
+
   card.innerHTML = animation;
+
   setTimeout(() => {
-    let username = usernameinp.value.trim();
-    if (username.length > 0) {
-      getProfileData(username)
-        .then((data) => {
-          getRepos(username).then((repos) => {
-            decorateProfileDetails(data, repos);
-          });
-        })
-        .catch((err) => {
-          card.innerHTML = `<p class="text-red-500">${err.message}</p>`;
+    getProfileData(username)
+      .then((data) => {
+        return getRepos(username).then((repos) => {
+          decorateProfileDetails(data, repos);
         });
-    }
+      })
+      .catch((err) => {
+        card.innerHTML = `
+          <p class="text-red-500 text-center mt-6 text-lg">
+            ${err.message}
+          </p>
+        `;
+      });
   }, 1000);
+});
+
+
+usernameinp.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") {
+    search.click();
+  }
 });
 
 

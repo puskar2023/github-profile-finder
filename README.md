@@ -1,7 +1,7 @@
 # GitHub Profile Finder
 
 A simple and elegant web app to search and view GitHub user profiles.  
-Built with **HTML, CSS, and JavaScript** (using Tailwind CSS for styling).
+Built with **HTML and JavaScript** (using Tailwind CSS for styling).
 
 ## 🚀 Features
 
